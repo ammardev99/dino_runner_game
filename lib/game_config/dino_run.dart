@@ -11,10 +11,15 @@ import '../widgets/widgets_io.dart';
 import 'audio_manager.dart';
 import 'dino.dart';
 import 'enemy_manager.dart';
+import 'life_pickup.dart';
 
 // This is the main flame game class.
 class DinoRun extends FlameGame with TapCallbacks, HasCollisionDetection {
   DinoRun({super.camera});
+
+  // --- Gameplay / Testing Constants ---
+  static const int maxLives = 5;
+  static const int lifeInterval = 125; // Change to 5 or 10 for faster testing.
 
   // List of all the image assets.
   static const _imageAssets = [
@@ -41,6 +46,9 @@ class DinoRun extends FlameGame with TapCallbacks, HasCollisionDetection {
   late Settings settings;
   late PlayerData playerData;
   late EnemyManager _enemyManager;
+
+  int _nextLifeMilestone = lifeInterval;
+  bool _gameplayActive = false;
 
   Vector2 get virtualSize => camera.viewport.virtualSize;
 
@@ -92,15 +100,23 @@ class DinoRun extends FlameGame with TapCallbacks, HasCollisionDetection {
     _dino = Dino(images.fromCache('DinoSprites - tard.png'), playerData);
     _enemyManager = EnemyManager();
 
+    _nextLifeMilestone = lifeInterval;
+    _gameplayActive = true;
+
     world.add(_dino);
     world.add(_enemyManager);
   }
 
   // This method remove all the actors from the game.
   void _disconnectActors() {
+    _gameplayActive = false;
     _dino.removeFromParent();
     _enemyManager.removeAllEnemies();
     _enemyManager.removeFromParent();
+
+    for (final pickup in world.children.whereType<LifePickup>().toList()) {
+      pickup.removeFromParent();
+    }
   }
 
   // This method reset the whole game world to initial state.
@@ -110,14 +126,47 @@ class DinoRun extends FlameGame with TapCallbacks, HasCollisionDetection {
 
     // Reset player data to inital values.
     playerData.currentScore = 0;
-    playerData.lives = 5;
+    playerData.lives = maxLives;
+    _nextLifeMilestone = lifeInterval;
+  }
+
+  void _checkLifeDrop(int currentScore) {
+    if (currentScore >= _nextLifeMilestone) {
+      _nextLifeMilestone += lifeInterval;
+      if (playerData.lives < maxLives) {
+        _spawnLifePickupOnTrack();
+      }
+    }
+  }
+
+  void _spawnLifePickupOnTrack() {
+    final trackY = _dino.y - 12;
+    final spawnX = virtualSize.x + 40;
+
+    final pickup = LifePickup(
+      position: Vector2(spawnX, trackY),
+      speed: 180,
+      onCollected: (_) {
+        if (playerData.lives < maxLives) {
+          playerData.lives++;
+          AudioManager.instance.playSfx('jump14.wav');
+        }
+      },
+    );
+
+    world.add(pickup);
   }
 
   // This method gets called for each tick/frame of the game.
   @override
   void update(double dt) {
+    if (_gameplayActive && overlays.isActive(Hud.id)) {
+      _checkLifeDrop(playerData.currentScore);
+    }
+
     // If number of lives is 0 or less, game is over.
     if (playerData.lives <= 0) {
+      _gameplayActive = false;
       overlays.add(GameOverMenu.id);
       overlays.remove(Hud.id);
       pauseEngine();

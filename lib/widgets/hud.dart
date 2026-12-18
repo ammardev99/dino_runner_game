@@ -92,7 +92,8 @@ class Hud extends StatelessWidget {
                 child: Selector<PlayerData, int>(
                   selector: (_, playerData) => playerData.lives,
                   builder: (_, lives, __) {
-                    return Row(
+                    return 
+                    Row(
                       mainAxisSize: MainAxisSize.min,
                       children: List.generate(5, (index) {
                         final filled = index < lives;
