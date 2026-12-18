@@ -4,9 +4,9 @@ import 'package:hive/hive.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'flame_io.dart';
-import 'game_config/game_config_io.dart';
 import 'models/models_io.dart';
 import 'widgets/widgets_io.dart';
+import 'game_config/game_config_io.dart';
 
 Future<void> main() async {
   // Ensures that all bindings are initialized
@@ -43,16 +43,32 @@ class DinoRunApp extends StatelessWidget {
       title: 'Dino Run',
       theme: ThemeData(
         fontFamily: 'Audiowide',
-        primarySwatch: Colors.blue,
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
+        primarySwatch: Colors.green,
         visualDensity: VisualDensity.adaptivePlatformDensity,
         // Settings up some default theme for elevated buttons.
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.green,
+            foregroundColor: Colors.white,
             padding: const EdgeInsets.symmetric(vertical: 10.0),
             fixedSize: const Size(200, 60),
           ),
         ),
       ),
+
+      // theme: ThemeData(
+      //   fontFamily: 'Audiowide',
+      //   primarySwatch: Colors.blue,
+      //   visualDensity: VisualDensity.adaptivePlatformDensity,
+      //   // Settings up some default theme for elevated buttons.
+      //   elevatedButtonTheme: ElevatedButtonThemeData(
+      //     style: ElevatedButton.styleFrom(
+      //       padding: const EdgeInsets.symmetric(vertical: 10.0),
+      //       fixedSize: const Size(200, 60),
+      //     ),
+      //   ),
+      // ),
       home: Scaffold(
         body: GameWidget<DinoRun>.controlled(
           // This will dislpay a loading bar until [DinoRun] completes

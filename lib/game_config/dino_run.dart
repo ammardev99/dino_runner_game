@@ -1,17 +1,16 @@
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
-import 'package:flame/game.dart';
 import 'package:flame/parallax.dart';
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
 
-import 'audio_manager.dart';
-import 'dino.dart';
-import 'enemy_manager.dart';
 import '/models/player_data.dart';
 import '/models/settings.dart';
 import '../flame_io.dart';
 import '../widgets/widgets_io.dart';
+import 'audio_manager.dart';
+import 'dino.dart';
+import 'enemy_manager.dart';
 
 // This is the main flame game class.
 class DinoRun extends FlameGame with TapCallbacks, HasCollisionDetection {
