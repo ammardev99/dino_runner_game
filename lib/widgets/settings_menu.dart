@@ -3,9 +3,9 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '/game/dino_run.dart';
+import '../game_config/dino_run.dart';
 import '/models/settings.dart';
-import '/game/audio_manager.dart';
+import '../game_config/audio_manager.dart';
 import 'widgets_io.dart';
 
 // This represents the settings menu overlay.

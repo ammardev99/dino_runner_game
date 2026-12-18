@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '/widgets/hud.dart';
-import '/game/dino_run.dart';
+import '../game_config/dino_run.dart';
 import '/models/player_data.dart';
-import '/game/audio_manager.dart';
+import '../game_config/audio_manager.dart';
 import 'widgets_io.dart';
 
 // This represents the game over overlay,

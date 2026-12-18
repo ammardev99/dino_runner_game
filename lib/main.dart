@@ -1,18 +1,12 @@
-// import 'package:flame/camera.dart';
 import 'package:flutter/foundation.dart';
-// import 'package:hive/hive.dart';
-// import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
-// import 'package:path_provider/path_provider.dart';
+import 'package:hive/hive.dart';
+import 'package:path_provider/path_provider.dart';
 
-import 'widgets/hud.dart';
-import 'game/dino_run.dart';
-import 'models/settings.dart';
-import 'widgets/main_menu.dart';
-import 'models/player_data.dart';
-import 'widgets/pause_menu.dart';
-import 'widgets/settings_menu.dart';
-import 'widgets/game_over_menu.dart';
+import 'flame_io.dart';
+import 'game_config/game_config_io.dart';
+import 'models/models_io.dart';
+import 'widgets/widgets_io.dart';
 
 Future<void> main() async {
   // Ensures that all bindings are initialized

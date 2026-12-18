@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '/widgets/hud.dart';
-import '/game/dino_run.dart';
+import '../game_config/dino_run.dart';
 import 'widgets_io.dart';
 
 // This represents the main menu overlay.
